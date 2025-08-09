@@ -46,6 +46,7 @@ type UserSession struct {
 	FirstName    string    `json:"first_name"`
 	LastName     string    `json:"last_name"`
 	DomainUserID string    `json:"domain_user_id"`
+	CountryCode  string    `json:"country_code"`
 	AccessToken  string    `json:"access_token"`
 	RefreshToken string    `json:"refresh_token"`
 	IDToken      string    `json:"id_token"`
@@ -151,11 +152,13 @@ func (c *Client) createSessionFromTokenResponse(mfpUserID string, tokenResp *Tok
 		ExpiresAt:    time.Now().Add(time.Duration(tokenResp.ExpiresIn) * time.Second),
 	}
 
-	// Get user info to extract the DomainUserID
+	// Get user info to extract the DomainUserID and CountryCode
 	user, err := c.GetUser(session)
 	if err != nil {
 		return nil, fmt.Errorf("error getting user info: %w", err)
 	}
+
+	session.CountryCode = user.Region
 
 	// Find the DomainUserID from account links
 	for _, link := range user.AccountLinks {
