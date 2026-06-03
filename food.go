@@ -299,3 +299,43 @@ func (c *Client) SearchFood(session *UserSession, params SearchFoodRequest) ([]F
 
 	return result.Items, nil
 }
+
+// DeleteDiaryEntry removes a food entry from the user's diary by its entry ID
+func (c *Client) DeleteDiaryEntry(session *UserSession, entryID string) error {
+	// Create a new request
+	req := c.apiClient.R()
+
+	// Set standard headers first
+	c.setStandardHeaders(req, session)
+
+	resp, err := req.Delete("/v2/diary/" + entryID)
+	if err != nil {
+		return fmt.Errorf("failed to delete diary entry: %w", err)
+	}
+
+	if resp.StatusCode() != http.StatusOK && resp.StatusCode() != http.StatusNoContent {
+		return fmt.Errorf("delete diary entry failed with status %d: %s", resp.StatusCode(), resp.String())
+	}
+
+	return nil
+}
+
+// DeleteFood removes a food item from the user's food list by its food ID
+func (c *Client) DeleteFood(session *UserSession, foodID string) error {
+	// Create a new request
+	req := c.apiClient.R()
+
+	// Set standard headers first
+	c.setStandardHeaders(req, session)
+
+	resp, err := req.Delete("/v2/foods/" + foodID)
+	if err != nil {
+		return fmt.Errorf("failed to delete food: %w", err)
+	}
+
+	if resp.StatusCode() != http.StatusOK && resp.StatusCode() != http.StatusNoContent {
+		return fmt.Errorf("delete food failed with status %d: %s", resp.StatusCode(), resp.String())
+	}
+
+	return nil
+}
