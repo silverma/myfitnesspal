@@ -145,6 +145,7 @@ type FoodDiaryAddRequest struct {
 	} `json:"food"`
 	Servings    float64     `json:"servings"`
 	ServingSize ServingSize `json:"serving_size"`
+	ConsumedAt  *string     `json:"consumed_at,omitempty"` // optional entry time, e.g. "2025-01-02T08:30:00+09:00"
 }
 
 // FoodDiaryAddResponse represents the response from adding a food entry
